@@ -77,7 +77,7 @@ export function Navigation() {
               className="flex items-center gap-2 text-gray-700 hover:text-[var(--agri-green-600)] transition-colors"
             >
               <Phone className="w-4 h-4" />
-              <span className="text-sm">+254 712 345 678</span>
+              <span className="text-sm">+254 720 890763</span>
             </a>
             <Link
               to="/quote"
@@ -129,7 +129,7 @@ export function Navigation() {
                 className="block px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg"
               >
                 <Phone className="w-4 h-4 inline mr-2" />
-                +254 712 345 678
+                +254 720 890763
               </a>
               <Link
                 to="/quote"

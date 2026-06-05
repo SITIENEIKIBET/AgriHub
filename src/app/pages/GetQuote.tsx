@@ -30,11 +30,52 @@ export function GetQuote() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
 
+  const message = `
+*NEW FERTILIZER QUOTE REQUEST - KITALE AGRIHUB*
+
+Name: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
+
+Location: ${formData.location}
+Farm Size: ${formData.farmSize} Acres
+Crop Type: ${formData.cropType}
+
+Products Needed:
+${formData.products.join(", ")}
+
+Quantity Required: ${formData.quantity} Bags
+Preferred Delivery Date: ${formData.deliveryDate}
+
+Additional Information:
+${formData.additionalInfo}
+`;
+
+  const whatsappUrl = `https://wa.me/254792810370?text=${encodeURIComponent(
+    message
+  )}`;
+
+  window.open(whatsappUrl, "_blank");
+
+  setSubmitted(true);
+
+  // RESET FORM
+  setFormData({
+    name: "",
+    phone: "",
+    email: "",
+    location: "",
+    farmSize: "",
+    cropType: "",
+    products: [],
+    quantity: "",
+    deliveryDate: "",
+    additionalInfo: "",
+  });
+};
   if (submitted) {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center bg-gradient-to-br from-[var(--agri-green-50)] to-white">
@@ -98,7 +139,7 @@ export function GetQuote() {
             </div>
             <h1 className="text-5xl md:text-6xl font-bold mb-6">Get Your Free Quote</h1>
             <p className="text-xl text-white/90">
-              Fill out the form below and our team will provide you with a customized quote within 2 hours
+              Fill out the form below and our team will provide you with a customized quote within 1 hour
             </p>
           </motion.div>
         </div>
@@ -143,7 +184,7 @@ export function GetQuote() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--agri-green-500)] focus:border-transparent"
-                        placeholder="+254 7** *** 370"
+                        placeholder="+254 7** *** 580"
                       />
                     </div>
                   </div>
@@ -333,13 +374,13 @@ export function GetQuote() {
               >
                 <h3 className="text-2xl font-bold text-gray-900 mb-6">Quick Contact</h3>
                 <div className="space-y-4">
-                  <a href="tel:+254792810370" className="flex items-center gap-3 text-gray-700 hover:text-[var(--agri-green-600)] transition-colors">
+                  <a href="tel:+254720890763" className="flex items-center gap-3 text-gray-700 hover:text-[var(--agri-green-600)] transition-colors">
                     <Phone className="w-5 h-5 text-[var(--agri-green-600)]" />
-                    <span>+254 792 810 370</span>
+                    <span>+254 720 890 763</span>
                   </a>
-                  <a href="mailto:sitieneikibet@gmail.com" className="flex items-center gap-3 text-gray-700 hover:text-[var(--agri-green-600)] transition-colors">
+                  <a href="mailto:info@kitaleagrihub.co.ke" className="flex items-center gap-3 text-gray-700 hover:text-[var(--agri-green-600)] transition-colors">
                     <Mail className="w-5 h-5 text-[var(--agri-green-600)]" />
-                    <span>sitieneikibet@gmail.com</span>
+                    <span>info</span>
                   </a>
                   <div className="flex items-start gap-3 text-gray-700">
                     <MapPin className="w-5 h-5 text-[var(--agri-green-600)] mt-0.5" />
@@ -356,7 +397,7 @@ export function GetQuote() {
               >
                 <p className="text-gray-700">
                   <strong>Response Time:</strong><br />
-                  Within 2 hours during business hours
+                  Within 1 hour during business hours
                 </p>
               </motion.div>
             </div>

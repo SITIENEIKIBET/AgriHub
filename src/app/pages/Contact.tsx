@@ -13,12 +13,41 @@ export function Contact() {
 
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
-  };
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
 
+  const message = `
+*NEW CONTACT MESSAGE - KITALE AGRIHUB*
+
+Name: ${formData.name}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Subject: ${formData.subject}
+
+Message:
+${formData.message}
+`;
+
+  const whatsappUrl = `https://wa.me/+254 720 890763?text=${encodeURIComponent(
+    message
+  )}`;
+
+  window.open(whatsappUrl, "_blank");
+
+  setSubmitted(true);
+
+  // clear success message after 5 seconds (your original logic kept)
+  setTimeout(() => setSubmitted(false), 5000);
+
+  // OPTIONAL: reset form after sending (recommended)
+  setFormData({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+};
   return (
     <div className="min-h-screen pt-20">
       <section className="relative py-20 bg-gradient-to-br from-[var(--agri-green-700)] via-[var(--agri-green-600)] to-[var(--agri-green-800)] text-white overflow-hidden">
@@ -102,7 +131,7 @@ export function Contact() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--agri-green-500)] focus:border-transparent"
-                      placeholder="+254 *** *** 370"
+                      placeholder="+254 *** *** 580"
                     />
                   </div>
                 </div>
@@ -156,8 +185,8 @@ export function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
-                      <a href="tel:+254792810370" className="text-gray-600 hover:text-[var(--agri-green-600)] transition-colors">
-                        +254 792 810 370
+                      <a href="tel:+254 720 890763" className="text-gray-600 hover:text-[var(--agri-green-600)] transition-colors">
+                        +254 720 890763
                       </a>
                       <p className="text-sm text-gray-500 mt-1">Mon-Sat: 8:00 AM - 6:00 PM</p>
                     </div>
@@ -170,7 +199,7 @@ export function Contact() {
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
                       <a href="mailto:info@kitaleagrihub.co.ke" className="text-gray-600 hover:text-[var(--agri-green-600)] transition-colors">
-                        sitieneikibet@gmail.com
+                        info@kitaleagrihub.co.ke
                       </a>
                       <p className="text-sm text-gray-500 mt-1">We reply Instantly</p>
                     </div>
@@ -210,7 +239,7 @@ export function Contact() {
                   Get instant responses to your questions via WhatsApp
                 </p>
                 <a
-                  href="https://wa.me/254792810370"
+                  href="https://wa.me/+254720890763?"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 bg-white text-[var(--agri-green-700)] px-6 py-3 rounded-xl hover:shadow-lg transition-all duration-300 font-semibold"

@@ -332,10 +332,10 @@ export function Products() {
             Our agronomists are ready to provide personalized recommendations based on your soil type and crops
           </p>
           <a
-            href="tel:+254792810370"
+            href="tel:+254720890763"
             className="inline-block bg-white text-[var(--agri-green-700)] px-8 py-4 rounded-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold"
           >
-            Call +254 792 810 370
+            Call +254 720 890 763
           </a>
         </div>
       </section>

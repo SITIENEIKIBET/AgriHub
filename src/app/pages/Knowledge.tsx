@@ -312,7 +312,7 @@ export function Knowledge() {
             Our expert agronomists are available for one-on-one consultations and farm visits
           </p>
           <a
-            href="tel:+254712345678"
+            href="tel:+254720890763"
             className="inline-block bg-white text-[var(--agri-green-700)] px-8 py-4 rounded-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold"
           >
             Schedule a Consultation

@@ -329,7 +329,7 @@ export function About() {
             Visit Our Store in Kitale
           </h2>
           <p className="text-xl text-white/90 mb-4">
-            Kenyatta Street, Kitale Town, Trans Nzoia County
+            Superstore Railways, Kitale Town, Trans Nzoia County
           </p>
           <p className="text-lg text-white/80">
             Open Monday - Saturday: 8:00 AM - 6:00 PM | Sunday: 9:00 AM - 1:00 PM

@@ -86,11 +86,11 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3 text-white/80">
                 <Phone className="w-5 h-5 flex-shrink-0" />
-                <span>+254 792 810 370</span>
+                <span>+254 720 890763</span>
               </li>
               <li className="flex items-center gap-3 text-white/80">
                 <Mail className="w-5 h-5 flex-shrink-0" />
-                <span>sitieneikibet@gmail.com</span>
+                <span>info@kitaleagrihub.com</span>
               </li>
             </ul>
           </div>
